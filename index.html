@@ -48,6 +48,25 @@
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Liav Chanoch",
+  "legalName": "חנוך ליאב",
+  "taxID": "300315256",
+  "url": "https://liav-chanoch.com",
+  "telephone": "+972-50-219-7706",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "76 HaHashmonaim St.",
+    "addressLocality": "Tel Aviv-Yafo",
+    "postalCode": "6527402",
+    "addressCountry": "IL"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -336,6 +355,8 @@ a { color: inherit; }
 }
 .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .p4-photo-row p { font-size: 13.5px; margin: 0; }
+.biz-details { grid-column: 1 / -1; margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid rgba(17,17,18,.28); font-size: 12.5px; line-height: 1.6; color: var(--on-signal); }
+.biz-details a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 .contact-card {
   background: var(--paper);
@@ -760,6 +781,7 @@ a { color: inherit; }
   .p4-photo-row { order: 4; }
   .photo-placeholder { width: 46px; height: 46px; }
   .p4-photo-row p { font-size: 13px; line-height: 1.5; color: #3a1405; }
+  .biz-details { order: 5; margin-top: 24px; padding-top: 16px; font-size: 12px; }
 
   .contact-card { padding: 22px 20px; border-radius: 2px; margin-top: 22px; }
   .contact-card .eyebrow { font-size: 10px; letter-spacing: .2em; }
@@ -977,6 +999,7 @@ a { color: inherit; }
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
+      <footer class="biz-details">Liav Chanoch (<span dir="rtl" lang="he">חנוך ליאב</span>) · Licensed Dealer (Osek Murshe) No. 300315256 · 76 HaHashmonaim St., Tel Aviv-Yafo 6527402, Israel · <a href="tel:+972502197706">+972-50-219-7706</a></footer>
     </div>
   </section>
 
