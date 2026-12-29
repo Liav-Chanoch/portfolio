@@ -78,7 +78,7 @@
   --bone:       #e9e3d6;
   --paper:      #e9e3d6;
   --signal:     #ff5a1f;
-  --signal-ink: #c23c0a;
+  --signal-ink: #ae3608;
   --on-signal:  #3a1405;
   --moss:       #2f6f63;
   --muted:      #5b5750;
@@ -104,7 +104,6 @@ body {
 }
 button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
 /* ── DECK ───────────────────────────────────────── */
 .deck {
@@ -123,7 +122,7 @@ a { color: inherit; }
   padding: 0 64px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   /* Default hidden (matches JS's render() state for current=0) so panels
      2-4 are never visible before the deck script runs. Without this, the
      highest z-index panel (04, orange) briefly paints on top of the stack
@@ -184,7 +183,7 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid rgba(244,244,242,.28);
+  border: 1px solid rgba(244,244,242,.4);
   background: transparent;
   border-radius: 999px;
   padding: 13px 22px;
@@ -267,7 +266,7 @@ a { color: inherit; }
   width: 100%;
   text-align: left;
   padding: 15px 0;
-  border-top: 1px solid rgba(244,244,242,.28);
+  border-top: 1px solid rgba(244,244,242,.4);
   font-size: 19px;
   transition: color .2s, opacity .2s;
 }
@@ -375,7 +374,7 @@ a { color: inherit; }
   font-weight: 500;
   color: var(--ink);
   background: transparent;
-  border: 1px solid var(--hair4);
+  border: 1px solid rgba(17,17,18,.6);
   border-radius: 2px;
   padding: 13px 15px;
   text-transform: none;
@@ -413,11 +412,11 @@ a { color: inherit; }
    against is authored at the same 1060px baseline, and without this scaling
    the nav is the one piece of chrome that stays pixel-fixed while everything
    around it grows on wider screens, so it reads as undersized. */
-.deck-nav .nav-arrow { width: calc(22px * var(--osf, 1)); height: calc(22px * var(--osf, 1)); display: flex; align-items: center; justify-content: center; color: rgba(244,244,242,.75); font-size: calc(15px * var(--osf, 1)); line-height: 1; transition: color .2s; mix-blend-mode: difference; }
+.deck-nav .nav-arrow { width: calc(22px * var(--osf, 1)); height: calc(22px * var(--osf, 1)); display: flex; align-items: center; justify-content: center; color: rgba(244,244,242,.75); font-size: calc(15px * var(--osf, 1)); line-height: 1; transition: color .2s; }
 .deck-nav .nav-arrow:hover { color: var(--fg); }
 .dots-group { display: flex; flex-direction: column; gap: calc(12px * var(--osf, 1)); }
-.dot { width: calc(9px * var(--osf, 1)); height: calc(9px * var(--osf, 1)); border-radius: 50%; background: transparent; border: 1px solid rgba(244,244,242,.5); mix-blend-mode: difference; }
-.dot[aria-current="true"] { background: var(--active-dot); border-color: var(--active-dot); mix-blend-mode: normal; }
+.dot { width: calc(9px * var(--osf, 1)); height: calc(9px * var(--osf, 1)); border-radius: 50%; background: transparent; border: 1px solid rgba(244,244,242,.55); }
+.dot[aria-current="true"] { background: var(--active-dot); border-color: var(--active-dot); }
 .panel-label {
   position: fixed;
   left: 64px;
@@ -427,9 +426,15 @@ a { color: inherit; }
   font-weight: 700;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--eyebrow-fg);
-  mix-blend-mode: difference;
+  color: #a3a39e;
 }
+/* cards 3 and 4 are light: dark chrome so it stays readable */
+body.on-light .panel-label { color: #5b5750; }
+body.on-orange .panel-label { color: var(--on-signal); }
+body.on-light .deck-nav .nav-arrow { color: rgba(17,17,18,.75); }
+body.on-light .deck-nav .nav-arrow:hover { color: #111112; }
+body.on-light .deck-nav .dot { border-color: rgba(17,17,18,.6); }
+body.on-light .deck-nav .dot[aria-current="true"] { background: #111112; border-color: #111112; }
 
 /* ── WHATSAPP TAB ───────────────────────────────── */
 .wa-tab {
@@ -483,7 +488,7 @@ a { color: inherit; }
   gap: 8px;
   background: transparent;
   color: var(--ink);
-  border: 1px solid rgba(10,10,10,.28);
+  border: 1px solid rgba(10,10,10,.6);
   border-radius: 999px;
   padding: 11px 20px 11px 15px;
   font-size: 13px;
@@ -501,7 +506,7 @@ a { color: inherit; }
 .slideover-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 2rem; }
 .slideover-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 1.75rem; }
 .slideover-nav-controls { display: flex; align-items: center; gap: 14px; }
-.slideover-nav-controls button { width: 32px; height: 32px; border: 1px solid rgba(17,17,18,.25); border-radius: 50%; font-size: 15px; }
+.slideover-nav-controls button { width: 32px; height: 32px; border: 1px solid rgba(17,17,18,.6); border-radius: 50%; font-size: 15px; }
 .slideover-nav .counter { font-size: 12.5px; color: var(--muted); font-weight: 700; }
 .ask-btn {
   display: inline-flex; align-items: center;
@@ -590,7 +595,7 @@ a { color: inherit; }
 .drawer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .drawer-meta { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--signal-ink); }
 .drawer-close {
-  width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(17,17,18,.25);
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(17,17,18,.6);
   display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
 }
 .drawer-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 6px; }
@@ -644,13 +649,14 @@ a { color: inherit; }
 
   /* — desktop chrome removed on mobile, replaced by the bar — */
   .deck-nav, .panel-label, .wa-tab { display: none; }
+  .a11y-widget { bottom: calc(68px + 10px); }
 
   /* — shared content band (used by every panel except the intro) — */
   .panel {
     height: calc(100svh - 68px);
     inset: auto; top: 0; left: 0; right: 0; bottom: auto;
     display: block;
-    padding: 56px 24px 24px;
+    padding: 56px 24px 72px;
     box-shadow: none;
   }
   .panel-inner { max-width: none; margin: 0; }
@@ -674,7 +680,7 @@ a { color: inherit; }
   .m-bar-back {
     display: none; align-items: center; gap: 8px;
     height: 44px; padding: 0 18px 0 14px;
-    border: 1px solid rgba(10,10,10,.28); border-radius: 999px;
+    border: 1px solid rgba(10,10,10,.6); border-radius: 999px;
     font-size: 12px; font-weight: 700;
     color: var(--bar-label, #111112);
     flex: none;
@@ -797,7 +803,7 @@ a { color: inherit; }
 
   /* — 05 case slide-over — */
   .slideover-back { display: none; }
-  .slideover-inner { grid-template-columns: 1fr; gap: 0; padding: 24px 24px calc(68px + 24px); }
+  .slideover-inner { grid-template-columns: 1fr; gap: 0; padding: 24px 24px calc(68px + 80px); }
   /* .slideover-body becomes a passthrough so the figure (a separate grid
      sibling) can be ordered between the lede and the build bullets,
      without touching the desktop DOM/grid or moving markup around. */
@@ -822,8 +828,11 @@ a { color: inherit; }
   .drawer-inner { padding: 2.5rem 1.5rem calc(68px + 2.5rem); }
 }
 </style>
+<link rel="stylesheet" href="a11y.css?v=2">
+<script src="a11y.js?v=1"></script>
 </head>
 <body>
+<a class="skip-link" href="#deck">Skip to main content</a>
 
 <a class="wa-tab" href="https://wa.me/972502197706" target="_blank" rel="noopener" aria-label="Message on WhatsApp">
   <span class="wa-label">WhatsApp</span>
@@ -856,9 +865,9 @@ a { color: inherit; }
   </a>
 </nav>
 
-<main class="deck" id="deck">
+<main class="deck" id="deck" tabindex="-1">
 
-  <section class="panel panel-01" data-panel="0" aria-label="Intro">
+  <section class="panel panel-01" data-panel="0" tabindex="-1" aria-label="Intro">
     <div class="p1-content panel-inner">
       <div>
         <p class="eyebrow fade-up">Liav Chanoch</p>
@@ -920,7 +929,7 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="panel panel-02" data-panel="1" aria-label="Selected projects">
+  <section class="panel panel-02" data-panel="1" tabindex="-1" aria-label="Selected projects">
     <div class="p2-content panel-inner">
       <h2 class="p2-title">Selected Projects <span class="p2-sub">Pick one.</span></h2>
       <div class="project-index" id="projectIndex"></div>
@@ -928,7 +937,7 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="panel panel-03" data-panel="2" aria-label="Background">
+  <section class="panel panel-03" data-panel="2" tabindex="-1" aria-label="Background">
     <div class="p3-content two-col panel-inner">
       <div class="p3-left">
         <h2 class="p3-title">Background <span class="p3-name">Liav Chanoch</span><span class="p3-sub">Five years, one company, two roles.</span></h2>
@@ -969,7 +978,7 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="panel panel-04" data-panel="3" aria-label="Contact">
+  <section class="panel panel-04" data-panel="3" tabindex="-1" aria-label="Contact">
     <div class="p4-content two-col panel-inner">
       <div class="p4-left">
         <h2>Scope it with the customer. Ship it end-to-end.</h2>
@@ -981,7 +990,7 @@ a { color: inherit; }
           <a href="https://github.com/Liav-Chanoch" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="p4-photo-row">
-          <div class="photo-placeholder"><img src="assets/headshot.jpg" alt="Liav Chanoch" width="56" height="56" loading="lazy"></div>
+          <div class="photo-placeholder"><img src="assets/headshot.jpg" alt="Portrait of Liav Chanoch" width="56" height="56" loading="lazy"></div>
           <p>Liav Chanoch · liavch1@gmail.com · Barcelona</p>
         </div>
       </div>
@@ -1000,13 +1009,13 @@ a { color: inherit; }
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <footer class="biz-details">Liav Chanoch (<span dir="rtl" lang="he">חנוך ליאב</span>) · Licensed Dealer (Osek Murshe) No. 300315256 · 76 HaHashmonaim St., Tel Aviv-Yafo 6527402, Israel · <a href="tel:+972502197706">+972-50-219-7706</a></footer>
+      <footer class="biz-details">Liav Chanoch (<span dir="rtl" lang="he">חנוך ליאב</span>) · Licensed Dealer (Osek Murshe) No. 300315256 · 76 HaHashmonaim St., Tel Aviv-Yafo 6527402, Israel · <a href="tel:+972502197706">+972-50-219-7706</a><br><a href="/accessibility.html">Accessibility statement</a></footer>
     </div>
   </section>
 
 </main>
 
-<aside class="slideover" id="slideover" role="dialog" aria-modal="true" aria-label="Project detail" aria-hidden="true">
+<aside class="slideover" id="slideover" role="dialog" aria-modal="true" aria-label="Project detail" aria-hidden="true" inert>
   <button class="slideover-back" id="slideoverBack">← Selected Projects</button>
   <div class="slideover-inner">
     <div class="slideover-body">
@@ -1033,7 +1042,7 @@ a { color: inherit; }
 </aside>
 
 <div class="drawer-scrim" id="drawerScrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Full case detail" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Full case detail" aria-hidden="true" inert>
   <div class="drawer-inner">
     <div class="drawer-top">
       <div class="drawer-meta" id="drMeta"></div>
@@ -1060,7 +1069,7 @@ a { color: inherit; }
 /* ── DATA ───────────────────────────────────────── */
 const PROJECTS = [
   { id: 'LC-07', kind: 'PRODUCT', title: 'Visa Tracker: Two-Sided Visa Platform', context: 'Independent product · paying clients',
-    shot: 'assets/shots/visa-tracker-redacted.png', shotVariant: 'web', shotW: 2940, shotH: 1476,
+    shot: 'assets/shots/visa-tracker-redacted.png', shotAlt: 'Visa Tracker timeline screen: relocation tasks laid out week by week as a Gantt chart, beside a menu for dashboard, tasks and documents', shotVariant: 'web', shotW: 2940, shotH: 1476,
     built: ['Two-sided platform connecting applicants and providers in one workflow', 'Full product lifecycle owned solo: concept, design, build, iteration', 'Iterated on real usage and direct client feedback'],
     outcome: 'In active use by paying clients, with the roadmap driven by what they actually run into.',
     stack: ['AI-assisted build', 'two-sided', 'live'],
@@ -1069,7 +1078,7 @@ const PROJECTS = [
     longOutcome: 'In active use by paying clients, with the roadmap driven by what they actually run into.' },
 
   { id: 'LC-08', kind: 'PRODUCT', title: 'Pocket Budget: Multi-User Budgeting PWA', context: 'Independent product · iterating on real usage',
-    shot: 'assets/shots/pocket-budget.png', shotVariant: 'phone', shotW: 1206, shotH: 2622,
+    shot: 'assets/shots/pocket-budget.png', shotAlt: 'Pocket Budget home screen on a phone: today\'s balance, the daily budget and a list of recent expenses', shotVariant: 'phone', shotW: 1206, shotH: 2622,
     built: ['PWA with daily overdraft and rollover logic', 'Multi-user group visibility so shared finances stay in sync', 'Personal product catalog refined from real usage data'],
     outcome: 'Iterated directly against real usage patterns rather than a fixed initial spec.',
     stack: ['AI-assisted build', 'PWA', 'multi-user', 'offline'],
@@ -1086,7 +1095,7 @@ const PROJECTS = [
     longOutcome: 'Runs unattended, catching availability windows that manual checking would miss.' },
 
   { id: 'LC-06', kind: 'AI', title: 'Social Gantt: Content & Document Automation', context: 'Client project · Firebase + Claude API',
-    shot: 'assets/shots/social-gantt-redacted.png', shotVariant: 'web', shotW: 2932, shotH: 1480,
+    shot: 'assets/shots/social-gantt-redacted.png', shotAlt: 'Social Gantt content repository screen: a form for adding a content item next to a filterable list of items', shotVariant: 'web', shotW: 2932, shotH: 1480,
     built: ['Rule engine auto-fills a live Google Sheet calendar, with full undo', 'Claude vision turns a pasted schedule screenshot into text', 'Document generator: free-form notes to branded PDFs'],
     outcome: 'Live and in daily use, with 89 automated tests over the rule engine.',
     stack: ['Claude API', 'vision', '89 tests', 'Sheets API'],
@@ -1095,7 +1104,7 @@ const PROJECTS = [
     longOutcome: 'Live and in daily use, running three previously manual workflows end-to-end, with 89 automated tests covering the rule engine and document logic, and a write-manifest undo system so nothing is ever silently overwritten.' },
 
   { id: 'LC-09', kind: 'PRODUCT', title: 'XOV: Real-Time Multiplayer Game', context: 'Independent product · PWA + iOS/Android',
-    shot: 'assets/shots/xov.png', shotVariant: 'phone', shotW: 1206, shotH: 2622,
+    shot: 'assets/shots/xov.png', shotAlt: 'XOV game screen on a phone: a four by four board with X, O and V marks, the turn indicator and the upcoming symbols', shotVariant: 'phone', shotW: 1206, shotH: 2622,
     built: ['Live match state over Firebase Realtime Database with room codes', 'Guest play on anonymous auth; Google sign-in via redirect for native WebViews', 'Installable PWA with a cache-first service worker, wrapped with Capacitor 6'],
     outcome: 'Playable offline-capable PWA; store submission is the only step left.',
     stack: ['AI-assisted build', 'Firebase RTDB', 'Firestore', 'Capacitor 6', 'PWA'],
@@ -1138,10 +1147,10 @@ const MOBILE_PANEL_LABELS = ['01 - Intro', '02 - Projects', '03 - Background', '
    straight off the mobile spec's per-panel table. Panel 2 (paper) doubles
    as the case slide-over's theme, since the case shares its bg colour. */
 const BAR_THEMES = [
-  { bg: '#111112', label: '#8a8a86', hair: 'rgba(244,244,242,.14)', dotBorder: 'rgba(244,244,242,.5)', dotActive: '#f4f4f2' },
-  { bg: '#1d2b2a', label: '#8a8a86', hair: 'rgba(244,244,242,.14)', dotBorder: 'rgba(244,244,242,.5)', dotActive: '#f4f4f2' },
-  { bg: '#e9e3d6', label: '#5b5750', hair: 'rgba(17,17,18,.16)',    dotBorder: 'rgba(17,17,18,.4)',    dotActive: '#111112' },
-  { bg: '#ff5a1f', label: '#3a1405', hair: 'rgba(17,17,18,.28)',    dotBorder: 'rgba(17,17,18,.4)',    dotActive: '#111112' },
+  { bg: '#111112', label: '#a3a39e', hair: 'rgba(244,244,242,.14)', dotBorder: 'rgba(244,244,242,.5)', dotActive: '#f4f4f2' },
+  { bg: '#1d2b2a', label: '#a3a39e', hair: 'rgba(244,244,242,.14)', dotBorder: 'rgba(244,244,242,.5)', dotActive: '#f4f4f2' },
+  { bg: '#e9e3d6', label: '#5b5750', hair: 'rgba(17,17,18,.16)',    dotBorder: 'rgba(17,17,18,.6)',    dotActive: '#111112' },
+  { bg: '#ff5a1f', label: '#3a1405', hair: 'rgba(17,17,18,.28)',    dotBorder: 'rgba(17,17,18,.6)',    dotActive: '#111112' },
 ];
 
 /* ── DECK STATE ─────────────────────────────────── */
@@ -1189,6 +1198,10 @@ function render() {
       p.style.transform = i <= current ? 'translateY(0)' : 'translateY(100%)';
     }
   });
+  // only the card on screen is reachable by keyboard and screen readers
+  panels.forEach((p, i) => { p.inert = i !== current; });
+  document.body.classList.toggle('on-light', current >= 2);
+  document.body.classList.toggle('on-orange', current === 3);
   dots.forEach(d => d.setAttribute('aria-current', parseInt(d.dataset.i, 10) === current ? 'true' : 'false'));
   panelLabel.textContent = PANEL_LABELS[current];
   updateMobileBar();
@@ -1197,8 +1210,10 @@ function render() {
 function goTo(i) {
   i = Math.max(0, Math.min(panels.length - 1, i));
   if (i === current) return;
+  const hadFocus = deck.contains(document.activeElement);
   current = i;
   render();
+  if (hadFocus) panels[current].focus({ preventScroll: true });
 }
 function next() { goTo(current + 1); }
 function prev() { goTo(current - 1); }
@@ -1224,6 +1239,13 @@ function prev() { goTo(current - 1); }
    Fast accumulation -> long lock (strong flick, long expected tail).
    Slow accumulation -> short lock (gentle input, short/no tail).
    MIN_LOCK stays floored at the CSS panel transition (.62s) regardless. */
+function cardCanScroll(dir) {
+  const p = panels[current];
+  if (p.scrollHeight - p.clientHeight <= 2) return false;
+  return dir > 0 ? p.scrollTop + p.clientHeight < p.scrollHeight - 2 : p.scrollTop > 2;
+}
+let lastCardScroll = 0;
+
 const FIRE_THRESHOLD = 12;
 const ACCUM_RESET_GAP = 150;
 const MIN_LOCK = 650;
@@ -1237,6 +1259,10 @@ function handleWheel(ev) {
   if (window.innerWidth < 768) return; // mobile navigates by swipe/tap only
   if (!deck.contains(ev.target)) return;
   if (!ev.cancelable) return;
+  if (!locked && (cardCanScroll(ev.deltaY) || performance.now() - lastCardScroll < 250)) {
+    lastCardScroll = performance.now();
+    return; // native scroll inside the card
+  }
   ev.preventDefault();
   ev.stopPropagation();
   if (locked) return;
@@ -1296,8 +1322,12 @@ window.addEventListener('keydown', e => {
   }
   const focusedInDeck = deck.contains(document.activeElement);
   if (!hoveringDeck && !focusedInDeck) return;
-  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); next(); }
-  if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  if (e.target.closest('input, textarea, select')) return; // arrows belong to the field
+  const dir = (e.key === 'ArrowDown' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp') ? -1 : 0;
+  if (!dir) return;
+  e.preventDefault();
+  if (cardCanScroll(dir)) { panels[current].scrollBy({ top: dir * panels[current].clientHeight * .6 }); return; }
+  if (dir > 0) next(); else prev();
 });
 
 /* Dots + arrows */
@@ -1371,7 +1401,7 @@ function paintProject(i) {
     well.className = 'shot-well';
     const img = document.createElement('img');
     img.src = p.shot;
-    img.alt = `${p.title}, product screenshot`;
+    img.alt = p.shotAlt;
     img.loading = 'lazy';
     img.width = p.shotW;
     img.height = p.shotH;
@@ -1399,6 +1429,8 @@ function openSlideover(i, triggerEl) {
   paintProject(soIndex);
   slideover.classList.add('open');
   slideover.setAttribute('aria-hidden', 'false');
+  slideover.inert = false;
+  deck.inert = true;
   slideoverOpen = true;
   updateMobileBar();
   (window.innerWidth < 768 ? mBarBack : slideoverBack).focus();
@@ -1407,6 +1439,8 @@ function closeSlideover() {
   if (drawerOpen) closeDrawer();
   slideover.classList.remove('open');
   slideover.setAttribute('aria-hidden', 'true');
+  slideover.inert = true;
+  deck.inert = false;
   slideoverOpen = false;
   updateMobileBar();
   if (lastFocusedRow) lastFocusedRow.focus();
@@ -1459,6 +1493,8 @@ function openDrawer() {
   drawer.classList.add('open');
   drawerScrim.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
+  drawer.inert = false;
+  slideover.inert = true;
   drawerOpen = true;
   document.getElementById('drClose').focus();
 }
@@ -1466,6 +1502,8 @@ function closeDrawer() {
   drawer.classList.remove('open');
   drawerScrim.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
+  slideover.inert = !slideoverOpen;
   drawerOpen = false;
   if (lastFocusedBeforeDrawer) lastFocusedBeforeDrawer.focus();
 }

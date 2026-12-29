@@ -28,11 +28,14 @@
 <!-- Bump ?v= on every stylesheet change. Pages is served with a long
      cache lifetime, so without this the HTML updates while the CSS does not,
      which looks exactly like a change that failed to deploy. -->
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="../a11y.css?v=2">
+<script src="../a11y.js?v=1"></script>
 </head>
-<body>
+<body class="dj">
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<main class="stage">
+<main class="stage" id="main" tabindex="-1">
 
   <!-- 1. photo band. The wrapper clips: the scaled image must never spill past it. -->
   <div class="photo">
@@ -72,7 +75,7 @@
   <div class="scrim" aria-hidden="true"></div>
 
   <!-- 3. eyebrow -->
-  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Barcelona · Tel Aviv</p>
+  <p class="eyebrow"><span class="eyebrow__pill"><span class="dot" aria-hidden="true"></span>Barcelona · Tel Aviv</span></p>
 
   <!-- 4. spacer -->
   <div class="spacer" aria-hidden="true"></div>
@@ -132,6 +135,8 @@
       <span class="foot__name">Barcelona · Tel Aviv</span>
       <a class="foot__mail" href="mailto:liavch1@gmail.com">liavch1@gmail.com</a>
     </div>
+
+    <a class="a11y-statement" href="/accessibility.html">Accessibility statement</a>
 
   </section>
 

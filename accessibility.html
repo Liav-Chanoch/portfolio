@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility statement — Liav Chanoch</title>
+<meta name="description" content="Accessibility statement for liav-chanoch.com, covering Israeli Standard 5568 (WCAG 2.0 AA), the site's accessibility toolbar, known gaps, and how to report a problem.">
+<meta name="theme-color" content="#111112">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111112'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="a11y.css?v=1">
+<script src="a11y.js?v=1"></script>
+
+<style>
+  :root{
+    --ink:#111112;
+    --paper:#f4f4f2;
+    --rule:rgba(244,244,242,.22);
+    --dim:#b9b9b6;          /* 9.6:1 on #111112 */
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font:400 17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:clamp(28px,6vw,72px) clamp(20px,6vw,64px) 120px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  a{color:#ffffff}
+  a:hover{text-decoration-thickness:2px}
+  .back{
+    display:inline-block;
+    margin-bottom:32px;
+    font-size:15px;
+    color:var(--dim);
+  }
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+  .updated{color:var(--dim);font-size:15px;margin-bottom:38px}
+  h2{
+    font-size:clamp(19px,2.6vw,23px);
+    line-height:1.25;
+    margin:40px 0 12px;
+    padding-top:22px;
+    border-top:1px solid var(--rule);
+  }
+  h3{font-size:17px;margin:22px 0 6px}
+  p,li{margin-bottom:12px;color:#e6e6e4}   /* 15.6:1 on #111112 */
+  ul{padding-left:1.25em}
+  li{margin-bottom:8px}
+  dl{margin:10px 0 0}
+  dt{font-weight:700;margin-top:12px}
+  dd{margin:0 0 4px;color:#e6e6e4}
+  .note{
+    margin-top:14px;
+    padding:16px 18px;
+    border:1px solid var(--rule);
+    border-radius:10px;
+    background:rgba(255,255,255,.04);
+    color:#e6e6e4;
+  }
+  [lang="he"]{direction:rtl;text-align:right}
+  [lang="he"] ul{padding-left:0;padding-right:1.25em}
+  .he-section{margin-top:56px}
+</style>
+</head>
+<body>
+
+<a class="a11y-skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Back to liav-chanoch.com</a>
+
+  <main id="main">
+    <h1>Accessibility statement</h1>
+    <p class="updated">Last updated: 29 December 2026</p>
+
+    <h2>What this site aims to meet</h2>
+    <p>
+      This site is built to meet the requirements of the Equal Rights for Persons with
+      Disabilities (Service Accessibility Adjustments) Regulations, 5773&ndash;2013
+      <span dir="rtl" lang="he">תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג&ndash;2013</span>,
+      and Israeli Standard 5568 (<span dir="rtl" lang="he">ת"י 5568</span>), which is based on
+      WCAG&nbsp;2.0 at conformance Level&nbsp;AA.
+    </p>
+    <p>
+      The statement covers the pages at
+      <a href="https://liav-chanoch.com/">liav-chanoch.com</a> and
+      <a href="https://liav-chanoch.com/dj/">liav-chanoch.com/dj/</a>.
+    </p>
+
+    <h2>What has been done</h2>
+    <ul>
+      <li>Every text and background colour pair on both pages was measured against the
+          WCAG contrast formula and corrected where it fell short, in the pages' normal
+          state rather than only inside a high-contrast mode.</li>
+      <li>The whole site can be operated from the keyboard, and the element holding focus
+          is always shown with a visible ring that stays visible on every background
+          colour the pages use.</li>
+      <li>A skip link, reachable with the first press of the Tab key, jumps past the
+          navigation straight to the main content.</li>
+      <li>Every form field has a label attached to it, and focus is shown with an outline
+          rather than only a change of colour.</li>
+      <li>Images carry text alternatives that describe them; images that are purely
+          decorative are hidden from screen readers so they are not announced.</li>
+      <li>Page structure uses real headings, landmarks and <code>lang</code> attributes,
+          including on the Hebrew text inside the English pages.</li>
+    </ul>
+
+    <h2>The accessibility toolbar</h2>
+    <p>
+      The round button at the bottom&#8209;left of every page opens a panel of display
+      settings. They are stored on your own device and stay applied as you move between
+      pages. The panel offers:
+    </p>
+    <ul>
+      <li><strong>Text size</strong> &mdash; steps the text through Normal, Large and
+          Largest. On the DJ page, which is otherwise a single fixed screen, enlarging
+          the text also unlocks the page so it can scroll rather than cutting text off.</li>
+      <li><strong>High contrast</strong> &mdash; black background, white text, yellow
+          links. Photographs and decorative graphics are removed in this mode, because
+          text over a photograph cannot hold a reliable contrast ratio.</li>
+      <li><strong>Underline links</strong> &mdash; underlines every link, so links are not
+          signalled by colour alone.</li>
+      <li><strong>Stop animations</strong> &mdash; halts all movement and transitions.
+            Movement is also stopped automatically if your device is set to reduce motion.</li>
+      <li><strong>Reset all</strong> &mdash; returns everything to the default.</li>
+    </ul>
+
+    <h2>Known gaps</h2>
+    <p>These are the places the site does not yet meet the standard. They are listed
+       plainly rather than left out.</p>
+    <ul>
+      <li><strong>The mix player has no transcript.</strong> The DJ page embeds a
+          recorded set through Mixcloud. The audio has no transcript or captions, and
+          the player's own interface is built by Mixcloud, so its keyboard behaviour and
+          contrast are outside this site's control. We are working on it.</li>
+      <li><strong>The looping clip on the DJ page has no captions.</strong> It is silent
+          and decorative and is hidden from screen readers, but it has no caption track
+          and no text description of what it shows. We are working on it.</li>
+      <li><strong>The CV is a PDF</strong> and has not been checked for tagging, reading
+          order or embedded text alternatives. If you need it in another format, ask and
+          it will be sent to you.</li>
+      <li><strong>Superseded pages.</strong> Older versions of the site remain reachable
+          at <code>/v2/</code> and <code>/v3/</code> and have not been brought up to this
+          standard. They are excluded from search engines and are not linked from
+          anywhere on the live site.</li>
+      <li><strong>No certified audit.</strong> This is a good&#8209;faith effort, not a
+          certified one &mdash; see the note at the end.</li>
+    </ul>
+
+    <h2>Accessibility coordinator</h2>
+    <p>If something on this site is not accessible to you, contact the coordinator
+       directly. You will get a reply.</p>
+    <dl>
+      <dt>Name</dt>
+      <dd>Liav Chanoch (<span dir="rtl" lang="he">ליאב חנוך</span>)</dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:liavch1@gmail.com">liavch1@gmail.com</a></dd>
+      <dt>Phone (Israel)</dt>
+      <dd><a href="tel:+972502197706">+972&nbsp;50&nbsp;219&nbsp;7706</a></dd>
+      <dt>Phone (Spain)</dt>
+      <dd><a href="tel:+34682747316">+34&nbsp;682&nbsp;747&nbsp;316</a></dd>
+    </dl>
+
+    <h2>If the coordinator does not resolve it</h2>
+    <p>
+      You can take the matter to the Commission for Equal Rights of Persons with
+      Disabilities (<span dir="rtl" lang="he">נציבות שוויון זכויות לאנשים עם מוגבלות</span>)
+      at the Ministry of Justice.
+    </p>
+    <dl>
+      <dt>Phone</dt>
+      <dd><a href="tel:*6763">*6763</a> &mdash; Sunday to Thursday, 08:00&ndash;16:00</dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a></dd>
+      <dt>Online enquiry form</dt>
+      <dd><a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il">govforms.gov.il &mdash; enquiry to the Commission</a></dd>
+      <dt>Fax</dt>
+      <dd>02&#8209;646&#8209;2881</dd>
+      <dt>Post</dt>
+      <dd>P.O. Box 34255, Shatner Branch, Jerusalem 9134100</dd>
+    </dl>
+    <p class="note">
+      These details were checked against the Commission's own contact page on gov.il on
+      29&nbsp;December&nbsp;2026. The Commission states that questions about website
+      accessibility should go to <a href="tel:*6763">*6763</a> and not to its
+      departmental numbers.
+    </p>
+
+    <h2>A note on certification</h2>
+    <p class="note">
+      This is a good&#8209;faith compliance effort, not a legal certification. Only a
+      certified accessibility auditor
+      (<span dir="rtl" lang="he">בודק נגישות מוסמך</span>) can give a real compliance
+      guarantee, and that is especially true for the captioning and transcript
+      requirements covering audio and video, which are listed as open gaps above.
+    </p>
+
+    <!-- =================== Hebrew =================== -->
+    <section class="he-section" lang="he" dir="rtl">
+      <h2>הצהרת נגישות</h2>
+      <p>עודכן לאחרונה: 29 בדצמבר 2026.</p>
+
+      <h3>התקן שאליו האתר מכוון</h3>
+      <p>
+        אתר זה נבנה כך שיעמוד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות
+        (התאמות נגישות לשירות), התשע"ג&ndash;2013, ובתקן הישראלי ת"י 5568,
+        המבוסס על הנחיות WCAG 2.0 ברמה AA.
+        ההצהרה חלה על הדפים
+        <a href="https://liav-chanoch.com/" dir="ltr">liav-chanoch.com</a>
+        ו&rlm;־<a href="https://liav-chanoch.com/dj/" dir="ltr">liav-chanoch.com/dj/</a>.
+      </p>
+
+      <h3>סרגל הנגישות</h3>
+      <p>
+        הכפתור העגול בפינה הימנית התחתונה של כל עמוד פותח חלונית הגדרות תצוגה.
+        ההגדרות נשמרות במכשיר שלכם ונשארות פעילות גם במעבר בין עמודים.
+        החלונית מאפשרת: הגדלת גודל הטקסט בשלוש דרגות, מצב ניגודיות גבוהה
+        (רקע שחור, טקסט לבן, קישורים בצהוב), הדגשת כל הקישורים בקו תחתון,
+        עצירת אנימציות, ואיפוס הכול.
+      </p>
+
+      <h3>ליקויי נגישות ידועים</h3>
+      <ul>
+        <li>נגן הסטים בעמוד ה־DJ מוטמע משירות חיצוני (Mixcloud). אין לשמע תמלול או כתוביות, וממשק הנגן עצמו אינו בשליטת האתר. אנחנו פועלים לתקן זאת.</li>
+        <li>סרטון הרקע בעמוד ה־DJ הוא סרטון דומם ודקורטיבי, מוסתר מקוראי מסך, אך אין לו כתוביות או תיאור טקסטואלי. אנחנו פועלים לתקן זאת.</li>
+        <li>קובץ קורות החיים הוא PDF שלא נבדקה בו נגישות. ניתן לבקש אותו בפורמט אחר.</li>
+        <li>גרסאות ישנות של האתר בכתובות <span dir="ltr">/v2/</span> ו־<span dir="ltr">/v3/</span> לא הונגשו. הן חסומות ממנועי חיפוש ואינן מקושרות מהאתר הפעיל.</li>
+      </ul>
+
+      <h3>רכז הנגישות</h3>
+      <p>
+        ליאב חנוך. דואר אלקטרוני:
+        <a href="mailto:liavch1@gmail.com" dir="ltr">liavch1@gmail.com</a>.
+        טלפון בישראל: <a href="tel:+972502197706" dir="ltr">+972-50-219-7706</a>.
+        טלפון בספרד: <a href="tel:+34682747316" dir="ltr">+34-682-747-316</a>.
+      </p>
+
+      <h3>פנייה לנציבות</h3>
+      <p>
+        אם הפנייה לרכז הנגישות לא נענתה לשביעות רצונכם, ניתן לפנות אל
+        נציבות שוויון זכויות לאנשים עם מוגבלות במשרד המשפטים:
+        טלפון <a href="tel:*6763" dir="ltr">*6763</a> (ימים א'&ndash;ה', 08:00&ndash;16:00),
+        דואר אלקטרוני
+        <a href="mailto:pniotnez@justice.gov.il" dir="ltr">pniotnez@justice.gov.il</a>,
+        <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il">טופס מקוון</a>,
+        פקס <span dir="ltr">02-646-2881</span>,
+        ת.ד. 34255, סניף שטנר, ירושלים 9134100.
+      </p>
+
+      <p class="note">
+        מסמך זה הוא מאמץ כן להנגשת האתר ואינו אישור משפטי.
+        רק בודק נגישות מוסמך יכול לתת אישור עמידה בתקן, במיוחד בכל הנוגע
+        לדרישות הכתוביות והתמלול לשמע ולווידאו.
+      </p>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

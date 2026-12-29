@@ -220,7 +220,6 @@ body{
   text-transform:uppercase;
   white-space:nowrap;
   color:var(--eyebrow);
-  text-shadow:0 2px 12px rgba(0,0,0,.6);
   animation:riseIn .8s ease-out both;
 }
 .dot{
@@ -318,7 +317,7 @@ h1{
   border-radius:999px;
   padding:12px 20px;
   background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.42);
   color:#f2f4f1;
   font-size:14.5px;
   font-weight:600;
@@ -666,4 +665,34 @@ h1{
     animation:none!important;
     transition:none!important;
   }
+}
+
+/* ---------- accessibility ----------------------------------------------- */
+/* The city line is the one piece of text on this page that sits directly on
+   the photograph, and the photograph runs from near-black to near-white
+   behind it. Measured against the rendered pixels, the backdrop spans
+   luminance 0.063 to 0.655 on a phone, which means the text would have to be
+   lighter than L 0.107 to clear 4.5:1 against the bright pixels AND darker
+   than L 0.460 to clear it against the dark ones. No colour satisfies both,
+   so no recolouring can fix this and a text-shadow does not count toward the
+   ratio at all. The line gets its own ground instead: at 60% the worst pixel
+   on either breakpoint measures 6.50:1.
+
+   The plate hangs 14px into the margin so the dot stays exactly on the left
+   spine the headline uses. */
+.eyebrow__pill{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  margin-left:-14px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(7,9,10,.6);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.a11y-statement{
+  position:relative;z-index:2;display:block;text-align:center;
+  padding:0 var(--pad-x) max(14px,env(safe-area-inset-bottom));
+  font-size:12.5px;color:var(--label-light);text-decoration:underline;text-underline-offset:3px;
 }

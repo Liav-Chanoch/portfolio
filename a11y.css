@@ -1,0 +1,291 @@
+/* =========================================================================
+   Accessibility layer — shared by / and /dj/
+   Israeli Standard 5568 (WCAG 2.0 AA), per the Equal Rights for Persons
+   with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013.
+
+   Self-contained: no third-party script, account or key. Every user setting
+   is a class on <html>, so everything it changes is written here under that
+   class and nothing else in either page has to know about it.
+   ========================================================================= */
+
+/* ---------- 1. skip link ------------------------------------------------- */
+/* Visually hidden until it takes focus, which makes it the first thing a
+   keyboard or screen-reader user meets without showing in the design. */
+/* Both class names are honoured: the markup in / and /dj/ uses .skip-link,
+   this file's own statement page uses .a11y-skip. Either works. */
+.a11y-skip,
+.skip-link{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:100000;
+  padding:14px 22px;
+  background:#111112;
+  color:#ffffff;
+  font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-decoration:none;
+  border-radius:0 0 8px 0;
+  transform:translateY(-120%);
+  transition:transform .15s ease;
+}
+.a11y-skip:focus,
+.skip-link:focus{transform:translateY(0)}
+html.a11y-no-motion .a11y-skip,
+html.a11y-no-motion .skip-link{transition:none}
+
+/* ---------- 2. focus visibility ------------------------------------------ */
+/* Two tones, not one. These pages put focusable controls on near-black, dark
+   teal, cream AND orange; no single ring colour clears 3:1 on all four (the
+   orange panel took the old orange ring to 1.00:1, i.e. invisible, and that
+   is the panel holding the contact form). A white inner ring with a near-black
+   outer ring always leaves one of the two visible: worst case on any of the
+   four is 3.12:1. */
+:focus-visible{
+  outline:3px solid #ffffff !important;
+  outline-offset:2px !important;
+  box-shadow:0 0 0 6px #111112 !important;
+  border-radius:2px;
+}
+/* Mouse users keep a clean page: :focus-visible already excludes pointer
+   focus, this only stops the UA ring doubling up underneath. */
+:focus:not(:focus-visible){outline:none}
+
+/* ---------- 3. the toolbar ----------------------------------------------- */
+/* Bottom-LEFT. Bottom-right is not free: the portfolio parks a WhatsApp tab
+   on the left edge at mid-height and a panel rail on the right edge, and on
+   phones a full-width bar sits along the bottom, so the launcher lifts above
+   that bar at narrow widths (see the media query at the end). */
+.a11y-fab{
+  position:fixed;
+  left:18px;
+  bottom:18px;
+  z-index:99998;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:2px solid #ffffff;
+  background:#111112;
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 6px 22px rgba(0,0,0,.45);
+  transition:transform .18s ease, background .18s ease;
+}
+.a11y-fab:hover{transform:scale(1.06);background:#26262a}
+.a11y-fab svg{width:27px;height:27px;display:block;fill:currentColor}
+html.a11y-no-motion .a11y-fab{transition:none}
+html.a11y-no-motion .a11y-fab:hover{transform:none}
+
+.a11y-panel{
+  position:fixed;
+  left:18px;
+  bottom:80px;
+  z-index:99999;
+  width:270px;
+  max-width:calc(100vw - 36px);
+  max-height:calc(100dvh - 110px);
+  overflow-y:auto;
+  padding:16px;
+  border-radius:14px;
+  border:2px solid #ffffff;
+  background:#111112;
+  color:#ffffff;
+  font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-shadow:0 10px 34px rgba(0,0,0,.55);
+}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{
+  margin:0 0 4px;
+  font-size:16px;
+  font-weight:700;
+  color:#ffffff;
+}
+.a11y-panel .a11y-sub{
+  margin:0 0 12px;
+  font-size:13px;
+  color:#d2d2d2;          /* 12.1:1 on #111112 */
+}
+.a11y-opt{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  padding:11px 12px;
+  margin-bottom:7px;
+  border:1px solid #9a9a9a;   /* 4.8:1 on #111112, clears the 3:1 for controls */
+  border-radius:9px;
+  background:transparent;
+  color:#ffffff;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.a11y-opt:hover{background:#26262a}
+.a11y-opt[aria-pressed="true"]{
+  background:#ffffff;
+  color:#111112;
+  border-color:#ffffff;
+  font-weight:600;
+}
+.a11y-opt .a11y-state{font-size:12px;opacity:.85}
+.a11y-opt[aria-pressed="true"] .a11y-state{opacity:1}
+.a11y-reset{
+  width:100%;
+  margin-top:4px;
+  padding:11px 12px;
+  border:2px solid #ffffff;
+  border-radius:9px;
+  background:#ffffff;
+  color:#111112;
+  font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+  cursor:pointer;
+}
+.a11y-reset:hover{background:#e4e4e4}
+.a11y-statement-link{
+  display:block;
+  margin-top:12px;
+  font-size:13px;
+  color:#ffffff;
+  text-decoration:underline;
+}
+
+/* ---------- 4. mode: larger text ----------------------------------------- */
+/* Both pages set type in px, so a root font-size change would move almost
+   nothing; the sizes are applied per element by a11y.js instead. What belongs
+   here is the consequence: /dj/ is a deliberate single screen with
+   overflow:hidden, and bigger text inside a locked box is clipped text, which
+   is a worse failure than a scrollbar. Larger text therefore releases the
+   lock and lets the page grow. */
+html.a11y-text-lg,
+html.a11y-text-lg body{
+  height:auto !important;
+  overflow:visible !important;
+  overscroll-behavior:auto !important;
+}
+/* The photograph is the page, so it is not dropped: it stops being the
+   absolutely-positioned backdrop the locked layout needed and becomes a band
+   at the top that the panel flows underneath. The spacer and the scrim only
+   existed to manage the overlap, and there is no overlap any more. */
+html.a11y-text-lg .stage{
+  height:auto !important;
+  min-height:100dvh;
+  overflow:visible !important;
+  display:block !important;
+}
+html.a11y-text-lg .stage .photo{
+  position:relative !important;
+  height:46dvh !important;
+}
+html.a11y-text-lg .stage .spacer{display:none !important}
+html.a11y-text-lg .stage .scrim{display:none !important}
+html.a11y-text-lg .stage .panel{background:#07090a !important}
+html.a11y-text-lg .deck,
+html.a11y-text-lg .panel[data-panel]{
+  position:static !important;
+  transform:none !important;
+  height:auto !important;
+  min-height:0 !important;
+}
+
+/* ---------- 5. mode: high contrast --------------------------------------- */
+/* Forced black ground, white text, yellow links — the combination the
+   regulations' toolbars are expected to offer. Photographs and decorative
+   fills are dropped rather than dimmed, because text over a photograph is
+   exactly the pairing that cannot be made to hold a ratio. */
+/* Order and specificity matter here. The sweep below is deliberately blunt,
+   so html/body and links are held out of it rather than fought afterwards:
+   a later rule of LOWER specificity would lose to it, which is exactly how
+   the links first came out white instead of yellow. */
+html.a11y-contrast *:not(html):not(body):not(a):not(a *):not(.a11y-fab):not(.a11y-fab *):not(.a11y-panel):not(.a11y-panel *){
+  background-color:transparent !important;
+  background-image:none !important;
+  color:#ffffff !important;
+  border-color:#ffffff !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+  mix-blend-mode:normal !important;
+  filter:none !important;
+}
+html.a11y-contrast,
+html.a11y-contrast body{
+  background:#000000 !important;
+  color:#ffffff !important;
+}
+html.a11y-contrast a:not(.a11y-reset):not(.a11y-opt):not(.a11y-statement-link),
+html.a11y-contrast a:not(.a11y-reset):not(.a11y-opt):not(.a11y-statement-link) *{
+  color:#ffff00 !important;          /* 19.6:1 on black */
+  background-color:transparent !important;
+  text-decoration:underline !important;
+}
+html.a11y-contrast button:not(.a11y-fab):not(.a11y-opt):not(.a11y-reset),
+html.a11y-contrast input,
+html.a11y-contrast textarea,
+html.a11y-contrast select{
+  background:#000000 !important;
+  color:#ffffff !important;
+  border:2px solid #ffffff !important;
+}
+/* Imagery carries no text alternative burden here: it is decorative on both
+   pages, and keeping it would put white type back over a photograph. */
+html.a11y-contrast img,
+html.a11y-contrast video,
+html.a11y-contrast svg:not(.a11y-fab svg),
+html.a11y-contrast iframe,
+html.a11y-contrast .photo,
+html.a11y-contrast .scrim,
+html.a11y-contrast .photo__glow,
+html.a11y-contrast .photo__facets{
+  display:none !important;
+}
+html.a11y-contrast .stage,
+html.a11y-contrast .stage .panel{
+  height:auto !important;
+  overflow:visible !important;
+  background:#000000 !important;
+}
+html.a11y-contrast .stage .spacer{display:none !important}
+html.a11y-contrast,
+html.a11y-contrast body{height:auto !important;overflow:visible !important}
+html.a11y-contrast .deck,
+html.a11y-contrast .panel[data-panel]{
+  position:static !important;
+  transform:none !important;
+  height:auto !important;
+  min-height:0 !important;
+}
+
+/* ---------- 6. mode: underline links ------------------------------------- */
+html.a11y-underline a{text-decoration:underline !important}
+
+/* ---------- 7. mode: no motion ------------------------------------------- */
+/* The same stop the OS-level setting gets, offered in the page for people
+   whose device preference is not set or not available to them. */
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after{
+  animation:none !important;
+  transition:none !important;
+  scroll-behavior:auto !important;
+}
+html.a11y-no-motion video{display:none !important}
+
+/* ---------- 8. narrow screens -------------------------------------------- */
+/* The portfolio pins a full-width bar to the bottom on phones, so the
+   launcher clears it rather than sitting on top of it. */
+@media (max-width:760px){
+  .a11y-fab{width:46px;height:46px;left:12px;bottom:76px}
+  .a11y-fab svg{width:24px;height:24px}
+  .a11y-panel{left:12px;bottom:130px;width:calc(100vw - 24px)}
+
+  /* The DJ page has no bottom bar to clear, and at 76px the launcher sat on
+     top of the tag row. It drops back down to the corner, and the footer
+     line, which is the only thing that then shares that corner, gives up the
+     width the button needs. The DJ page fills its viewport exactly, so there
+     is no spare space to take instead. */
+  body.dj .a11y-fab{bottom:14px}
+  body.dj .a11y-panel{bottom:68px}
+  body.dj .foot{padding-left:64px}
+}
