@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#111112">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111112'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="a11y.css?v=1">
-<script src="a11y.js?v=1"></script>
+<link rel="stylesheet" href="a11y.css?v=3">
+<script src="a11y.js?v=2"></script>
 
 <style>
   :root{
@@ -68,9 +68,11 @@
 <a class="a11y-skip" href="#main">Skip to content</a>
 
 <div class="wrap">
-  <a class="back" href="index.html">&larr; Back to liav-chanoch.com</a>
+  <header>
+    <a class="back" href="index.html">&larr; Back to liav-chanoch.com</a>
+  </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <h1>Accessibility statement</h1>
     <p class="updated">Last updated: 29 December 2026</p>
 
@@ -108,22 +110,34 @@
 
     <h2>The accessibility toolbar</h2>
     <p>
-      The round button at the bottom&#8209;left of every page opens a panel of display
-      settings. They are stored on your own device and stay applied as you move between
-      pages. The panel offers:
+      The round button at the bottom&#8209;left of every page opens a panel of
+      display settings, grouped into Navigation, Colours and Text. They are
+      stored on your own device and stay applied as you move between pages.
+      A Reset all button returns everything to the default.
     </p>
+    <h3>Navigation</h3>
     <ul>
-      <li><strong>Text size</strong> &mdash; steps the text through Normal, Large and
-          Largest. On the DJ page, which is otherwise a single fixed screen, enlarging
-          the text also unlocks the page so it can scroll rather than cutting text off.</li>
-      <li><strong>High contrast</strong> &mdash; black background, white text, yellow
-          links. Photographs and decorative graphics are removed in this mode, because
-          text over a photograph cannot hold a reliable contrast ratio.</li>
-      <li><strong>Underline links</strong> &mdash; underlines every link, so links are not
-          signalled by colour alone.</li>
-      <li><strong>Stop animations</strong> &mdash; halts all movement and transitions.
-            Movement is also stopped automatically if your device is set to reduce motion.</li>
-      <li><strong>Reset all</strong> &mdash; returns everything to the default.</li>
+      <li><strong>Reading guide</strong> &mdash; a horizontal line that follows the pointer down the page.</li>
+      <li><strong>Reading mask</strong> &mdash; dims the page above and below a clear band around the pointer.</li>
+      <li><strong>Hide images</strong> &mdash; hides photographs and video so only text remains.</li>
+      <li><strong>Stop animations</strong> &mdash; halts all movement and transitions. Movement is also stopped automatically if your device is set to reduce motion.</li>
+      <li><strong>Mute media</strong> &mdash; silences and pauses every video and audio element on the page.</li>
+      <li><strong>Page structure</strong> &mdash; lists every heading on the page; choosing one jumps to it and puts keyboard focus there.</li>
+      <li><strong>Read page aloud</strong> &mdash; reads the main content using the voice already built into your browser. Nothing is sent anywhere.</li>
+      <li><strong>Big light cursor</strong> and <strong>big dark cursor</strong> &mdash; a larger pointer in either polarity.</li>
+    </ul>
+    <h3>Colours</h3>
+    <ul>
+      <li><strong>High contrast</strong> &mdash; black background, white text, yellow links. Photographs are removed in this mode, because text over a photograph cannot hold a reliable contrast ratio.</li>
+      <li><strong>Invert colours</strong> &mdash; inverts the page, with photographs inverted back so they still look right.</li>
+      <li><strong>Grayscale</strong> &mdash; removes all colour.</li>
+      <li><strong>Underline links</strong> &mdash; underlines every link, so links are not signalled by colour alone.</li>
+    </ul>
+    <h3>Text</h3>
+    <ul>
+      <li><strong>Increase</strong> and <strong>decrease text size</strong> &mdash; scales body text up or down. On the DJ page, which is otherwise a single fixed screen, this also unlocks the page so it can scroll rather than cutting text off.</li>
+      <li><strong>Letter spacing</strong> and <strong>line height</strong> &mdash; opens the text out for easier tracking.</li>
+      <li><strong>Readable font</strong> &mdash; switches the whole page to a plain sans-serif face.</li>
     </ul>
 
     <h2>Known gaps</h2>
@@ -213,11 +227,18 @@
 
       <h3>סרגל הנגישות</h3>
       <p>
-        הכפתור העגול בפינה הימנית התחתונה של כל עמוד פותח חלונית הגדרות תצוגה.
-        ההגדרות נשמרות במכשיר שלכם ונשארות פעילות גם במעבר בין עמודים.
-        החלונית מאפשרת: הגדלת גודל הטקסט בשלוש דרגות, מצב ניגודיות גבוהה
-        (רקע שחור, טקסט לבן, קישורים בצהוב), הדגשת כל הקישורים בקו תחתון,
-        עצירת אנימציות, ואיפוס הכול.
+        הכפתור העגול בפינה השמאלית התחתונה של כל עמוד פותח חלונית הגדרות תצוגה,
+        מחולקת לשלוש קבוצות. ההגדרות נשמרות במכשיר שלכם ונשארות פעילות
+        גם במעבר בין עמודים.
+        <br><strong>ניווט:</strong> סרגל קריאה, מסכת קריאה, הסתרת תמונות,
+        עצירת אנימציות, השתקת מדיה, מפת כותרות לקפיצה בין חלקי העמוד,
+        הקראת העמוד בקול באמצעות מנוע הדיבור של הדפדפן עצמו, וסמן עכבר
+        גדול בגרסה בהירה או כהה.
+        <br><strong>צבעים:</strong> ניגודיות גבוהה (רקע שחור, טקסט לבן,
+        קישורים בצהוב), היפוך צבעים, גווני אפור, וקו תחתון לכל הקישורים.
+        <br><strong>טקסט:</strong> הגדלה והקטנה של הטקסט, ריווח אותיות,
+        הגדלת גובה השורה, ומעבר לגופן קריא.
+        <br>בנוסף קיים כפתור איפוס שמחזיר הכול למצב ההתחלתי.
       </p>
 
       <h3>ליקויי נגישות ידועים</h3>
@@ -255,6 +276,10 @@
       </p>
     </section>
   </main>
+
+  <footer style="margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--dim);">
+    <p style="margin:0;">Liav Chanoch &middot; <a href="mailto:liavch1@gmail.com">liavch1@gmail.com</a> &middot; <a href="index.html">liav-chanoch.com</a> &middot; <a href="dj/">DJ bookings</a></p>
+  </footer>
 </div>
 
 </body>
