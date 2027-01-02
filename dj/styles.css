@@ -327,8 +327,8 @@ h1{
 
 /* mixcloud ----------------------------------------------------------------- */
 /* The widget's interior is Mixcloud's and cannot be restyled, so the wrapper
-   does the work: same radius and hairline border as the video card, and a dark
-   ground so the player sits on the panel rather than on top of it. */
+   does the work: a matching radius and hairline border, and a dark ground so
+   the player sits on the panel rather than on top of it. */
 .mix{
   width:100%;
   max-width:520px;
@@ -361,31 +361,6 @@ h1{
   color:var(--label);
 }
 .chips .sep{opacity:.4}
-
-/* right column ------------------------------------------------------------- */
-.right{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  flex:none;
-  animation:riseIn 1.05s ease-out both;
-}
-.card{
-  width:min(190px, 22dvh);
-  aspect-ratio:9/16;
-  border-radius:16px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 26px 60px rgba(0,0,0,.6);
-  flex:none;
-}
-.card video{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.meta{display:none}
 
 /* footer ------------------------------------------------------------------- */
 .foot{
@@ -423,11 +398,11 @@ h1{
       buttons and the player read as four slabs of equal weight. The buttons are
       what the page is for, so the break above them is the one to feel.
 
-   3. 522px of a 1920px window held nothing: the copy stopped at 864 and the
-      card began at 1386. The player was the only element wide enough to cross
-      that gap but it was stacked inside the copy column at the copy's width.
-      Spanning the container it becomes a rail along the base of the panel, the
-      copy anchors the left and the card the right, and the width gets used.
+   3. 522px of a 1920px window held nothing: the copy stopped at 864 while the
+      container ran to 1386. The player was the only element wide enough to
+      cross that gap but it was stacked inside the copy column at the copy's
+      width. Spanning the container it becomes a rail along the base of the
+      panel and the width gets used.
 
    Nothing here applies below 761px. The phone layout is untouched. */
 @media (min-width:761px){
@@ -445,15 +420,14 @@ h1{
 
   .row{
     display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1fr);
     grid-template-areas:
-      "copy card"
-      "rail rail";
+      "copy"
+      "rail";
     align-items:end;
     row-gap:clamp(16px,2.6dvh,26px);
   }
   .left{grid-area:copy;gap:0}
-  .right{grid-area:card}
   .mix{grid-area:rail;max-width:none;margin-top:0}
 
   /* rhythm: tight under the name, a real break above the actions */
@@ -480,9 +454,6 @@ h1{
   }
   .mail-inline:hover,
   .mail-inline:focus-visible{color:var(--mint);border-color:var(--mint)}
-
-  /* The card is the only proof he works. 190px was a thumbnail. */
-  .card{width:min(248px, 30dvh)}
 }
 
 /* =========================================================================
@@ -556,19 +527,19 @@ h1{
      are the values that match the mockup at 844 tall. */
   /* Mobile is a grid, not a stack. Everything used to be a full-width slab of
      the same weight, which is why it read as clutter: six bars, no hierarchy.
-     Now the name leads, the intro and the two actions sit beside the video, and
-     only the player and the tags run full width. */
+     Now the name leads and the two actions sit side by side as buttons rather
+     than spanning the width as banners; only the player and tags run edge to
+     edge. */
   .row{
     display:grid;
-    grid-template-columns:1fr auto;
+    grid-template-columns:1fr;
     grid-template-areas:
-      "name name"
-      "lede card"
-      "cta  card"
-      "mix  mix"
-      "tags tags";
+      "name"
+      "lede"
+      "cta"
+      "mix"
+      "tags";
     align-items:start;
-    column-gap:16px;
     row-gap:clamp(11px,2.2dvh,18px);
     /* The panel is anchored to the bottom of the viewport, so content is
        positioned by the padding BELOW it: padding-top only changes where
@@ -586,17 +557,20 @@ h1{
 
   .foot{padding-top:clamp(10px,2.6dvh,22px)}
 
-  /* display:contents lets the two wrappers dissolve so their children become
-     grid items directly, which is what allows the video to sit beside the text
-     without duplicating any markup between breakpoints. */
-  .left,.right{display:contents}
+  /* display:contents lets the wrapper dissolve so its children become grid
+     items directly, which is what lets one set of markup serve both
+     breakpoints. */
+  .left{display:contents}
   h1{grid-area:name}
   .lede{grid-area:lede;margin-top:0}
   /* The clause is dropped on mobile rather than the paragraph being duplicated,
      so there is one copy of the sentence to keep in step. It ends on a full
      stop and the next word is already capitalised, so the sentence still reads. */
   .lede__more{display:none}
-  .ctas{grid-area:cta;flex-direction:column;gap:10px;align-self:end}
+  .ctas{grid-area:cta;flex-wrap:nowrap;gap:10px}
+  /* Each takes half the row, so the pair reads as two buttons and neither one
+     stretches into a banner. */
+  .ctas .btn{flex:1 1 0}
   .mix{grid-area:mix;max-width:none}
   /* One line, edge to edge. At the desktop tracking these three wrap and the
      row sprawls, so the type tightens rather than the row growing taller. */
@@ -611,15 +585,8 @@ h1{
     white-space:nowrap;
   }
   .chips .sep{opacity:.28}
-  .card{grid-area:card;width:clamp(104px,17dvh,132px);align-self:stretch;aspect-ratio:auto}
-
-  /* The label column repeated the tags row. */
-  .meta{display:none}
-
-  /* Actions read as buttons rather than banners: they carry the verb only, sit
-     in the column beside the video, and stop short of the full width. The
-     numbers are what forced them to span edge to edge, and a tap does not need
-     to see the number it is dialling. */
+  /* Actions carry the verb only: the numbers are what forced them to span edge
+     to edge, and a tap does not need to see the number it is dialling. */
   .btn__num{display:none}
   .ctas .btn{justify-content:center;padding:13px 18px}
 

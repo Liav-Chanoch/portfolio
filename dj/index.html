@@ -28,7 +28,7 @@
 <!-- Bump ?v= on every stylesheet change. Pages is served with a long
      cache lifetime, so without this the HTML updates while the CSS does not,
      which looks exactly like a change that failed to deploy. -->
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 <link rel="stylesheet" href="../a11y.css?v=3">
 <script src="../a11y.js?v=2"></script>
 </head>
@@ -108,26 +108,13 @@
       </div>
 
       <!-- Mixcloud's mini widget. Third party, so the interior is theirs; the
-           wrapper is ours and matches the video card's framing. -->
+           wrapper is ours, so it carries the panel's radius and hairline. -->
       <div class="mix">
         <iframe title="Listen: Druggy Love, a set by Liav Chanoch"
                 src="https://player-widget.mixcloud.com/widget/iframe?hide_cover=1&amp;mini=1&amp;light=0&amp;feed=%2Fwhos_innak%2Fdruggy-love%2F"
                 allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share"></iframe>
       </div>
 
-      <div class="right">
-        <div class="card">
-          <video src="assets/loop.mp4" poster="assets/poster.jpg"
-                 autoplay muted loop playsinline preload="metadata"
-                 disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-        </div>
-
-        <div class="meta" aria-hidden="true">
-          <span>Weddings</span>
-          <span>Private Parties</span>
-          <span>Corporate</span>
-        </div>
-      </div>
 
     </div>
 
