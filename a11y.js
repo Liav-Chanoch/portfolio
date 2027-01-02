@@ -279,7 +279,6 @@
     panel.setAttribute('aria-label', 'Accessibility options');
     panel.hidden = true;
 
-    var base = /\/dj\//.test(location.pathname) ? '../' : '';
     var html = '<h2>Accessibility</h2>' +
       '<p class="a11y-sub">Your choices are remembered on this device.</p>';
     GROUPS.forEach(function (g) {
@@ -290,7 +289,7 @@
       });
     });
     html += '<button type="button" class="a11y-reset" data-act="reset">Reset all</button>' +
-            '<a class="a11y-statement-link" href="' + base + 'accessibility.html">Accessibility statement</a>';
+            '<a class="a11y-statement-link" href="/accessibility.html">Accessibility statement</a>';
     panel.innerHTML = html;
 
     document.body.appendChild(fab);

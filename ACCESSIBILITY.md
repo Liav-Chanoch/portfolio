@@ -7,12 +7,18 @@ against it before committing.
 Equal Rights for Persons with Disabilities (Service Accessibility
 Adjustments) Regulations, 5773-2013.
 
-**Scope:** `/` and `/dj/`, plus `/accessibility.html`. The superseded
+**Scope:** `/`, `/dj/`, `/dj/sets` (the list and the page of each set) and
+`/accessibility.html`. `/dj/sets` is a separate app, the music-streamer Worker:
+its code is not in this repo, but it loads `/a11y.css` and `/a11y.js` from here,
+so **a change to either file changes that page too**. The superseded
 versions at `/v2/` and `/v3/` and the game at `/game.html` are **not** covered
 and are excluded from search engines.
 
 **Status at last audit (29 December 2026):** axe-core 4.9.1, `wcag2a` +
-`wcag2aa` — 0 violations on all three pages (17, 20 and 23 checks passed).
+`wcag2aa` — 0 violations on `/`, `/dj/` and
+`/accessibility.html` (17, 20 and 23 checks passed).
+**`/dj/sets`, 2 January 2027:** same tool and rules, 0 violations on the list and
+on a set page, with the player closed and playing, at 1280px and 320px.
 
 ---
 
@@ -108,7 +114,18 @@ Ratios measured against the actual rendered colour, not the nominal hex.
 | `--text` | `#a7b0a9` | 8.9 |
 | `--label` | `#727d75` | 4.66 — little headroom |
 
-`--eyebrow` `#d6f5e2` is **only** safe inside `.eyebrow__pill`. See below.
+### Sets page — on black `#000000`
+
+Computed from the hex values; the pairs are solid, nothing is composited except
+the player track.
+
+| Pair | Ratio | Use |
+|---|---|---|
+| `#ff2414` on black, black on `#ff2414` | 5.51 | text, any size |
+| `--muted` `#b4b4b4` on black | 10.13 | text, any size |
+| `--wave` `#666666` on black | 3.66 | waveform and track only, never text |
+
+`--eyebrow` `#d6f5e2` on the DJ page is **only** safe inside `.eyebrow__pill`. See below.
 
 ### Text on the photograph
 
@@ -197,10 +214,10 @@ Run through this before any commit that touches markup, CSS or copy.
 Listed plainly. Do not let the statement claim otherwise.
 
 - **The recorded sets have no transcript or captions.** They play on
-  `/dj/sets`, a separate app (music-streamer) that has not been audited yet.
-- **The looping clip on `/dj/` has no captions or text description.** It is
-  silent, decorative and hidden from screen readers, which is why axe does
-  not flag it, but a description would still be better.
+  `/dj/sets`.
+- **Played against unplayed on `/dj/sets` is a weak colour difference** (red on
+  grey, 1.51:1; the unplayed track in the red player is 1.81:1 against the bar).
+  The position is also written as a time next to it, and exposed on the slider.
 - **The CV PDF has not been checked** for tagging, reading order or alt text.
 - **No screen-reader testing has been performed.** Nothing here has been
   through NVDA, JAWS or VoiceOver. Do not claim it has.
