@@ -196,9 +196,8 @@ Run through this before any commit that touches markup, CSS or copy.
 
 Listed plainly. Do not let the statement claim otherwise.
 
-- **The Mixcloud set has no transcript or captions.** The player's own
-  interface is built by Mixcloud, so its keyboard behaviour and contrast are
-  outside this site's control.
+- **The recorded sets have no transcript or captions.** They play on
+  `/dj/sets`, a separate app (music-streamer) that has not been audited yet.
 - **The looping clip on `/dj/` has no captions or text description.** It is
   silent, decorative and hidden from screen readers, which is why axe does
   not flag it, but a description would still be better.

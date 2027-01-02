@@ -325,24 +325,43 @@ h1{
 .btn--tel i{font-size:15px}
 .btn--tel:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
 
-/* mixcloud ----------------------------------------------------------------- */
-/* The widget's interior is Mixcloud's and cannot be restyled, so the wrapper
-   does the work: a matching radius and hairline border, and a dark ground so
-   the player sits on the panel rather than on top of it. */
-.mix{
+/* sets --------------------------------------------------------------------- */
+/* The way to the sets page. A rail rather than a third pill, so it does not
+   compete with the two buttons that book him. */
+.sets{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-sizing:border-box;
   width:100%;
   max-width:520px;
+  min-height:60px;
+  padding:10px 20px 10px 12px;
   border-radius:12px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.42);
+  background:rgba(255,255,255,.04);
+  color:#f2f4f1;
+  font-size:14.5px;
+  font-weight:600;
+  text-decoration:none;
+  transition:background .18s ease, border-color .18s ease;
 }
-.mix iframe{
-  display:block;
-  width:100%;
-  height:60px;
-  border:0;
+.sets__play{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--mint);
+  color:var(--mint-ink);
+  font-size:13px;
 }
+.sets__play i{margin-left:2px} /* a triangle's visual centre sits left of its box */
+.sets__go{margin-left:auto;color:var(--mint);transition:transform .18s ease}
+.sets:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
+.sets:hover .sets__go{transform:translateX(4px)}
+.sets:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 
 /* The email as a third way to book him, sitting with the two buttons. Desktop
    only: on a phone the footer still carries it, so this stays out of the way. */
@@ -428,7 +447,7 @@ h1{
     row-gap:clamp(16px,2.6dvh,26px);
   }
   .left{grid-area:copy;gap:0}
-  .mix{grid-area:rail;max-width:none;margin-top:0}
+  .sets{grid-area:rail;max-width:none}
 
   /* rhythm: tight under the name, a real break above the actions */
   h1{margin:0}
@@ -537,7 +556,7 @@ h1{
       "name"
       "lede"
       "cta"
-      "mix"
+      "sets"
       "tags";
     align-items:start;
     row-gap:clamp(11px,2.2dvh,18px);
@@ -571,7 +590,7 @@ h1{
   /* Each takes half the row, so the pair reads as two buttons and neither one
      stretches into a banner. */
   .ctas .btn{flex:1 1 0}
-  .mix{grid-area:mix;max-width:none}
+  .sets{grid-area:sets;max-width:none}
   /* One line, edge to edge. At the desktop tracking these three wrap and the
      row sprawls, so the type tightens rather than the row growing taller. */
   .chips{
